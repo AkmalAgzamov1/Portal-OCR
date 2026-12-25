@@ -2,8 +2,8 @@
     "name": "潑頭天眼通",
     "description": "自動填入元智大學 Portal 的帳號密碼，並可選擇自動登入。",
     "version": "1.4",
-    "manifest_version": 2,
-    "browser_action": {
+    "manifest_version": 3,
+    "action": {
         "default_icon": "yzu.png"
     },
     "icons": {
@@ -16,8 +16,7 @@
         "js": ["content.js"]
     }],
     "background": {
-        "scripts": ["background.js"],
-        "persistent": false
+        "service_worker": "background.js"
     },
     "options_ui": {
         "page": "options.html",
