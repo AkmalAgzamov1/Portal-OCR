@@ -2,7 +2,7 @@
 
 # YZU Portal Auto Login
 
-A Chrome extension that fills in your student ID and password on the [Yuan Ze University Portal](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx) login page. It can also press the login button for you.
+A Chrome extension that fills in your student ID and password on the [Yuan Ze University Portal](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx) login page. It can also choose Chinese or English and press the login button for you.
 
 This is a fork of [tyzesc/Portal-OCR](https://github.com/tyzesc/Portal-OCR). The original project read the image captcha on the login page. The Portal no longer uses that captcha, so the extension now only handles autofill and login. The OCR code is kept as an [example](#ocr-example).
 
@@ -34,6 +34,7 @@ In Microsoft Edge the steps are the same, but the page is `edge://extensions`.
    | 密碼 | Your Portal password |
    | 自動登入？ | Tick it to press the login button automatically |
    | 延遲 | How long to wait before pressing the button, in milliseconds. `1000` is 1 second |
+   | 語言 / Language | The language to select on the login page: 中文 or English |
 
 3. Click **儲存** (Save). The message 儲存成功 means the settings were saved.
 4. Open the [Portal login page](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx). Your ID and password should already be filled in.

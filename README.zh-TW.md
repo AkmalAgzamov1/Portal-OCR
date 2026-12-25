@@ -2,7 +2,7 @@
 
 # YZU Portal 自動登入
 
-這是一個 Chrome 擴充功能，會在[元智大學 Portal](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx) 登入頁面自動填入學號與密碼，也可以自動按下登入按鈕。
+這是一個 Chrome 擴充功能，會在[元智大學 Portal](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx) 登入頁面自動填入學號與密碼，也可以自動選擇中文或英文，並按下登入按鈕。
 
 本專案 fork 自 [tyzesc/Portal-OCR](https://github.com/tyzesc/Portal-OCR)。原專案用來辨識登入頁面的圖形驗證碼，但 Portal 已不再使用該驗證碼，因此擴充功能現在只負責自動填入與登入。OCR 程式碼保留作為[範例](#ocr-範例)。
 
@@ -34,6 +34,7 @@ Microsoft Edge 的步驟相同，但頁面網址為 `edge://extensions`。
    | 密碼 | 你的 Portal 密碼 |
    | 自動登入？ | 勾選後會自動按下登入按鈕 |
    | 延遲 | 按下按鈕前的等待時間，單位為毫秒，`1000` 為 1 秒 |
+   | 語言 / Language | 在登入頁面選擇的語言：中文或 English |
 
 3. 點選 **儲存**。出現「儲存成功」即表示設定已儲存。
 4. 開啟 [Portal 登入頁面](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx)，學號與密碼應該已自動填入。
