@@ -2,7 +2,7 @@
 
 # YZU Portal Auto Login
 
-A Chrome extension that fills in your student ID and password on the [Yuan Ze University Portal](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx) login page. It can also choose Chinese or English and press the login button for you.
+A Chrome extension that fills in your student ID and password on the [Yuan Ze University Portal](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx) login page. It can also choose Chinese or English and press the login button for you. If your session has expired, it skips the 登入會期已過 message and goes straight to the login page.
 
 This is a fork of [tyzesc/Portal-OCR](https://github.com/tyzesc/Portal-OCR). The original project read the image captcha on the login page. The Portal no longer uses that captcha, so the extension now only handles autofill and login. The OCR code is kept as an [example](#ocr-example).
 
@@ -33,13 +33,13 @@ In Microsoft Edge the steps are the same, but the page is `edge://extensions`.
    | 帳號 | Your student ID |
    | 密碼 | Your Portal password |
    | 自動登入？ | Tick it to press the login button automatically |
-   | 延遲 | How long to wait before pressing the button, in milliseconds. `1000` is 1 second |
+   | 延遲 | The shortest time to wait before pressing the button, in milliseconds. `1000` is 1 second. The extension also waits until the page's reCAPTCHA is ready |
    | 語言 / Language | The language to select on the login page: 中文 or English |
 
 3. Click **儲存** (Save). The message 儲存成功 means the settings were saved.
 4. Open the [Portal login page](https://portalx.yzu.edu.tw/PortalSocialVB/Login.aspx). Your ID and password should already be filled in.
 
-**Leave auto login off at first.** Log in once by hand to check that the password is correct. With a wrong password, auto login may keep submitting it each time the login page reloads.
+**Leave auto login off at first.** Log in once by hand to check that the password is correct. If the Portal rejects the login, auto login tries again, but stops after 3 tries in a row.
 
 ## Your password
 
@@ -53,7 +53,6 @@ The extension saves your password in `chrome.storage.sync` without encrypting it
 | The fields stay empty | Save the settings again, then reload the login page |
 | It stopped working after you moved the folder | Remove the extension and load it again from the new location |
 | You changed or updated the code | Click the reload icon on the extension's card in `chrome://extensions` |
-| Chrome shows an **Errors** button on the extension | The script also runs on other `yzu.edu.tw` pages, which have no login fields. Errors from those pages do not affect login |
 
 To uninstall, click **Remove** on the extension's card in `chrome://extensions`.
 

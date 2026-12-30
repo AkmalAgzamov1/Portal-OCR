@@ -3,6 +3,7 @@
     "description": "自動填入元智大學 Portal 的帳號密碼，並可選擇自動登入。",
     "version": "1.4",
     "manifest_version": 3,
+    "minimum_chrome_version": "111",
     "action": {
         "default_icon": "yzu.png"
     },
@@ -14,6 +15,12 @@
     "content_scripts": [{
         "matches": ["https://*.yzu.edu.tw/*"],
         "js": ["content.js"]
+    }, {
+        "matches": ["https://portalx.yzu.edu.tw/*"],
+        "js": ["session-expired.js"],
+        "run_at": "document_start",
+        "all_frames": true,
+        "world": "MAIN"
     }],
     "background": {
         "service_worker": "background.js"
